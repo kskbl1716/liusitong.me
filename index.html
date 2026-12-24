@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://liusitong.me/og.png" />
   <meta name="theme-color" content="#0b0d12" id="meta-theme-color" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Ccircle cx='34' cy='32' r='16' fill='%23eef2f9'/%3E%3Ccircle cx='41' cy='27' r='13' fill='%230b0d12'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e8462a'/%3E%3Cstop offset='52%25' stop-color='%23f27524'/%3E%3Cstop offset='100%25' stop-color='%23f2ac33'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Crect x='30.5' y='24.5' width='5.2' height='12.5' rx='2.6' fill='%230b0d12'/%3E%3Crect x='40' y='24.5' width='5.2' height='12.5' rx='2.6' fill='%230b0d12'/%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
@@ -21,7 +21,7 @@
         if (t === "light" || t === "dark") {
           document.documentElement.setAttribute("data-theme", t);
           var m = document.getElementById("meta-theme-color");
-          if (m) m.setAttribute("content", t === "dark" ? "#0b0d12" : "#f6f5f2");
+          if (m) m.setAttribute("content", t === "dark" ? "#0b0d12" : "#faf7f2");
         }
       } catch (_) {}
     })();
@@ -36,10 +36,10 @@
       --text-primary: #f2f4f8;
       --text-secondary: #a8b2c4;
       --text-muted: #8b95a8;
-      --accent: #dce6f7;
-      --accent-soft: rgba(188, 210, 245, 0.12);
-      --focus-ring: #9fbce8;
-      --moon-glow: radial-gradient(680px 420px at 78% -8%, rgba(154, 186, 240, 0.14), rgba(11, 13, 18, 0) 70%);
+      --accent: #f39a4b;
+      --accent-soft: rgba(242, 117, 36, 0.12);
+      --focus-ring: #f28a38;
+      --moon-glow: radial-gradient(680px 420px at 80% -6%, rgba(242, 117, 36, 0.16), rgba(232, 70, 42, 0.05) 42%, rgba(11, 13, 18, 0) 72%);
       --modal-backdrop: rgba(5, 7, 11, 0.74);
       --modal-bg: #121620;
       --warn: #f5b971;
@@ -53,18 +53,18 @@
     }
 
     html[data-theme="light"] {
-      --bg: #f6f5f2;
-      --bg-elevated: rgba(255, 255, 255, 0.8);
-      --bg-elevated-hover: rgba(255, 255, 255, 0.98);
+      --bg: #faf7f2;
+      --bg-elevated: rgba(255, 255, 255, 0.84);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.99);
       --border: rgba(20, 24, 34, 0.095);
       --border-strong: rgba(20, 24, 34, 0.2);
-      --text-primary: #14171f;
-      --text-secondary: #4a5264;
-      --text-muted: #5d6577;
-      --accent: #1e283a;
-      --accent-soft: rgba(30, 40, 58, 0.068);
-      --focus-ring: #2c4a7c;
-      --moon-glow: radial-gradient(680px 420px at 78% -8%, rgba(120, 148, 196, 0.12), rgba(246, 245, 242, 0) 70%);
+      --text-primary: #15171d;
+      --text-secondary: #4a505e;
+      --text-muted: #5d6473;
+      --accent: #c94e1c;
+      --accent-soft: rgba(232, 86, 36, 0.09);
+      --focus-ring: #c94e1c;
+      --moon-glow: radial-gradient(680px 420px at 80% -6%, rgba(242, 146, 56, 0.16), rgba(232, 70, 42, 0.04) 44%, rgba(250, 247, 242, 0) 72%);
       --modal-backdrop: rgba(20, 24, 34, 0.38);
       --modal-bg: #ffffff;
       --warn: #b4690e;
@@ -157,12 +157,11 @@
       color: var(--text-secondary);
     }
 
-    .domain-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-primary);
-      opacity: 0.78;
+    .domain-bot-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .topbar-actions {
@@ -311,10 +310,10 @@
     }
 
     .lunar-emblem {
-      width: 92px;
-      height: 92px;
+      width: 176px;
+      height: 64px;
       flex-shrink: 0;
-      opacity: 0.92;
+      opacity: 0.96;
     }
 
     .lunar-emblem svg {
@@ -323,15 +322,16 @@
       display: block;
     }
 
-    .orbit-ring {
-      transform-box: view-box;
-      transform-origin: 48px 48px;
-      animation: orbitSpin 36s linear infinite;
+    .bot-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: botBlink 6.5s ease-in-out infinite;
     }
 
-    @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes botBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+      98% { transform: scaleY(1); }
     }
 
     /* Sections */
@@ -735,7 +735,9 @@
       }
 
       .lunar-emblem {
-        display: none;
+        order: -1;
+        width: 120px;
+        height: 44px;
       }
 
       .hero-en {
@@ -766,7 +768,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orbit-ring,
+      .bot-eyes,
       .modal-backdrop.is-open {
         animation: none;
       }
@@ -780,7 +782,20 @@
   <main class="page" id="main-content">
     <header class="topbar">
       <div class="domain-mark">
-        <span class="domain-dot" aria-hidden="true"></span>
+        <svg class="domain-bot-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mb-dot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8462a" />
+              <stop offset="52%" stop-color="#f27524" />
+              <stop offset="100%" stop-color="#f2ac33" />
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18" fill="url(#mb-dot)" />
+          <g class="bot-eyes">
+            <rect x="19" y="14" width="4.2" height="10.2" rx="2.1" fill="#0b0d12" />
+            <rect x="26.4" y="14" width="4.2" height="10.2" rx="2.1" fill="#0b0d12" />
+          </g>
+        </svg>
         <span>liusitong.me</span>
       </div>
       <div class="topbar-actions">
@@ -790,8 +805,12 @@
           </svg>
           <span>12.25</span>
         </button>
-        <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换为月白浅色主题">
-          <span id="theme-label">月白</span>
+        <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换为月之亮面">
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3" />
+            <path d="M8 2.4A5.6 5.6 0 0 0 8 13.6Z" fill="currentColor" />
+          </svg>
+          <span id="theme-label">月之亮面</span>
         </button>
       </div>
     </header>
@@ -817,14 +836,28 @@
         </div>
       </div>
       <div class="lunar-emblem" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="48" cy="48" r="42" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
-          <g class="orbit-ring">
-            <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(-24 48 48)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
-            <circle cx="78" cy="34" r="2.6" fill="currentColor" fill-opacity="0.78" />
+        <svg viewBox="0 0 198 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mb-grad" x1="0" y1="4" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e8462a" />
+              <stop offset="52%" stop-color="#f27524" />
+              <stop offset="100%" stop-color="#f2ac33" />
+            </linearGradient>
+          </defs>
+          <!-- Phase 1: Full MoonBot circle with dark vertical eyes -->
+          <circle cx="36" cy="36" r="30" fill="url(#mb-grad)" />
+          <g class="bot-eyes">
+            <rect x="34.5" y="27" width="7.2" height="17" rx="3.6" fill="var(--bg)" />
+            <rect x="47.2" y="27" width="7.2" height="17" rx="3.6" fill="var(--bg)" />
           </g>
-          <circle cx="48" cy="48" r="18" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
-          <path d="M51 33.5C43.5 34.8 38 41.2 38 48.8C38 56.8 44.3 63.3 52.2 63.6C45.7 64.9 39.2 61.8 35.8 56.1C32.4 50.4 33.1 43.1 37.6 38.2C41.2 34.3 46.2 32.7 51 33.5Z" fill="currentColor" fill-opacity="0.72" />
+          <!-- Phase 2: Half moon -->
+          <path d="M106 6A30 30 0 0 0 106 66Z" fill="url(#mb-grad)" />
+          <!-- Phase 3: Crescent moon with glowing vertical eyes in the dark side -->
+          <path d="M161 9.5A30 30 0 1 0 161 62.5A24.8 24.8 0 1 1 161 9.5Z" fill="url(#mb-grad)" />
+          <g class="bot-eyes">
+            <rect x="148.5" y="27.5" width="7.2" height="16.5" rx="3.6" fill="url(#mb-grad)" />
+            <rect x="161" y="27.5" width="7.2" height="16.5" rx="3.6" fill="url(#mb-grad)" />
+          </g>
         </svg>
       </div>
     </section>
@@ -933,10 +966,10 @@
       function applyTheme(theme) {
         var next = theme === "light" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        themeLabel.textContent = next === "dark" ? "月白" : "深空";
-        themeToggle.setAttribute("aria-label", next === "dark" ? "切换为月白浅色主题" : "切换为深空暗色主题");
+        themeLabel.textContent = next === "dark" ? "月之亮面" : "月之暗面";
+        themeToggle.setAttribute("aria-label", next === "dark" ? "切换为月之亮面" : "切换为月之暗面");
         if (metaTheme) {
-          metaTheme.setAttribute("content", next === "dark" ? "#0b0d12" : "#f6f5f2");
+          metaTheme.setAttribute("content", next === "dark" ? "#0b0d12" : "#faf7f2");
         }
         try {
           localStorage.setItem("liusitong-theme", next);
