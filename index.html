@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>刘思彤 · Sitong Liu</title>
+  <meta name="description" content="刘思彤（Sitong Liu）— 具身智能产学研生态连接 · 清华 MBA 具身智能俱乐部 · 探月具身智能社区" />
+  <link rel="canonical" href="https://liusitong.me/" />
+  <meta property="og:title" content="刘思彤 · Sitong Liu" />
+  <meta property="og:description" content="具身智能 · 产学研生态与商业化落地" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://liusitong.me/" />
+  <meta property="og:image" content="https://liusitong.me/og.png" />
+  <meta name="theme-color" content="#0b0d12" id="meta-theme-color" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Ccircle cx='34' cy='32' r='16' fill='%23eef2f9'/%3E%3Ccircle cx='41' cy='27' r='13' fill='%230b0d12'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("liusitong-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.getElementById("meta-theme-color");
+          if (m) m.setAttribute("content", t === "dark" ? "#0b0d12" : "#f6f5f2");
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elevated: rgba(255, 255, 255, 0.036);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.062);
+      --border: rgba(255, 255, 255, 0.095);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text-primary: #f2f4f8;
+      --text-secondary: #a8b2c4;
+      --text-muted: #8b95a8;
+      --accent: #dce6f7;
+      --accent-soft: rgba(188, 210, 245, 0.12);
+      --focus-ring: #9fbce8;
+      --moon-glow: radial-gradient(680px 420px at 78% -8%, rgba(154, 186, 240, 0.14), rgba(11, 13, 18, 0) 70%);
+      --modal-backdrop: rgba(5, 7, 11, 0.74);
+      --modal-bg: #121620;
+      --warn: #f5b971;
+      --danger: #f08080;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f5f2;
+      --bg-elevated: rgba(255, 255, 255, 0.8);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.98);
+      --border: rgba(20, 24, 34, 0.095);
+      --border-strong: rgba(20, 24, 34, 0.2);
+      --text-primary: #14171f;
+      --text-secondary: #4a5264;
+      --text-muted: #5d6577;
+      --accent: #1e283a;
+      --accent-soft: rgba(30, 40, 58, 0.068);
+      --focus-ring: #2c4a7c;
+      --moon-glow: radial-gradient(680px 420px at 78% -8%, rgba(120, 148, 196, 0.12), rgba(246, 245, 242, 0) 70%);
+      --modal-backdrop: rgba(20, 24, 34, 0.38);
+      --modal-bg: #ffffff;
+      --warn: #b4690e;
+      --danger: #c0392b;
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root { --modal-backdrop: rgba(5, 7, 11, 0.88); }
+      html[data-theme="light"] { --modal-backdrop: rgba(20, 24, 34, 0.58); }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    html.is-scroll-locked,
+    html.is-scroll-locked body {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image: var(--moon-glow);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: max(24px, calc(16px + env(safe-area-inset-top)));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-bottom: max(56px, calc(32px + env(safe-area-inset-bottom)));
+      padding-left: max(20px, env(safe-area-inset-left));
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .domain-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+    }
+
+    .domain-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      opacity: 0.78;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-elevated-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn--highlight {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .pill-btn--hidden {
+      display: none;
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Whisper-quiet birthday notice shown only on Dec 25 Beijing time (or ?bday=1) */
+    .birthday-whisper {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .birthday-whisper.is-visible {
+      display: flex;
+    }
+
+    .birthday-whisper:hover {
+      background: var(--bg-elevated-hover);
+    }
+
+    .birthday-whisper-action {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 6vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-en {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 22px);
+      color: var(--text-secondary);
+      margin-left: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-bio {
+      margin: 14px 0 20px;
+      max-width: 520px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .lunar-emblem {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+
+    .lunar-emblem svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .orbit-ring {
+      transform-box: view-box;
+      transform-origin: 48px 48px;
+      animation: orbitSpin 36s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card-role {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Focus list */
+    .focus-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .focus-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .focus-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .focus-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      margin: auto;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: var(--modal-bg);
+      padding: 28px 26px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .bday-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .bday-title {
+      margin: 0 0 16px;
+      padding-right: 36px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .bday-body {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .bday-body code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .bday-sign {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Fullscreen stage timer */
+    .timer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-top: max(20px, calc(12px + env(safe-area-inset-top)));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-bottom: max(28px, calc(16px + env(safe-area-inset-bottom)));
+      padding-left: max(20px, env(safe-area-inset-left));
+      background: var(--bg);
+      color: var(--text-primary);
+    }
+
+    .timer-overlay.is-open {
+      display: flex;
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .timer-label-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-family: var(--font-sans);
+      padding: 4px 2px;
+      width: 260px;
+      max-width: 60vw;
+      border-radius: 0;
+    }
+
+    .timer-label-input:focus {
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .timer-center {
+      text-align: center;
+      margin: auto 0;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: clamp(56px, min(18vw, 26dvh), 184px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+
+    .timer-display.is-warn {
+      color: var(--warn);
+    }
+
+    .timer-display.is-over {
+      color: var(--danger);
+    }
+
+    .timer-status {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .timer-presets, .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .timer-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      transition: all 0.18s ease;
+    }
+
+    .timer-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-elevated-hover);
+    }
+
+    .timer-btn--primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+      font-weight: 500;
+      min-width: 96px;
+    }
+
+    .timer-btn--primary:hover {
+      background: var(--text-primary);
+      color: var(--bg);
+      opacity: 0.9;
+    }
+
+    .timer-btn.is-active {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-top: max(18px, calc(12px + env(safe-area-inset-top)));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(44px, calc(24px + env(safe-area-inset-bottom)));
+        padding-left: max(16px, env(safe-area-inset-left));
+      }
+
+      .topbar {
+        margin-bottom: 32px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 34px;
+      }
+
+      .lunar-emblem {
+        display: none;
+      }
+
+      .hero-en {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .focus-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .modal-card {
+        padding: 24px 20px 20px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .timer-btn {
+        height: 44px;
+        padding: 0 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring,
+      .modal-backdrop.is-open {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="main-content">
+    <header class="topbar">
+      <div class="domain-mark">
+        <span class="domain-dot" aria-hidden="true"></span>
+        <span>liusitong.me</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn pill-btn--hidden" id="bday-trigger" aria-haspopup="dialog" aria-controls="bday-modal" data-nosnippet>
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10.8 2.4A5.8 5.8 0 1 0 13.6 10.6A4.7 4.7 0 0 1 10.8 2.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          </svg>
+          <span>12.25</span>
+        </button>
+        <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换为月白浅色主题">
+          <span id="theme-label">月白</span>
+        </button>
+      </div>
+    </header>
+
+    <button type="button" class="birthday-whisper" id="bday-whisper" aria-haspopup="dialog" aria-controls="bday-modal" data-nosnippet>
+      <span>☾ 12.25 · 生日快乐</span>
+      <span class="birthday-whisper-action">打开卡片 →</span>
+    </button>
+
+    <section class="hero" aria-label="个人简介">
+      <div>
+        <div class="eyebrow">Embodied AI · Community · Beijing</div>
+        <h1 class="hero-name">
+          刘思彤<span class="hero-en">Sitong Liu</span>
+        </h1>
+        <p class="hero-bio">
+          聚焦具身智能（Embodied AI）与机器人产业生态，致力于连接高校科研、创业团队与商业场景，推动前沿技术走向真实世界。
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">清华大学 MBA</span>
+          <span class="meta-chip">具身智能产学研</span>
+          <span class="meta-chip">北京 · Beijing</span>
+        </div>
+      </div>
+      <div class="lunar-emblem" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="42" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+          <g class="orbit-ring">
+            <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(-24 48 48)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+            <circle cx="78" cy="34" r="2.6" fill="currentColor" fill-opacity="0.78" />
+          </g>
+          <circle cx="48" cy="48" r="18" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+          <path d="M51 33.5C43.5 34.8 38 41.2 38 48.8C38 56.8 44.3 63.3 52.2 63.6C45.7 64.9 39.2 61.8 35.8 56.1C32.4 50.4 33.1 43.1 37.6 38.2C41.2 34.3 46.2 32.7 51 33.5Z" fill="currentColor" fill-opacity="0.72" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="roles-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="roles-heading">Community &amp; Initiatives</h2>
+        <span class="section-sub">社群与实践</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-tag">TSINGHUA MBA</span>
+          <h3 class="card-title">清华 MBA 具身智能俱乐部</h3>
+          <div class="card-role">核心发起成员 · 副主席</div>
+          <p class="card-desc">
+            联合清华 MBA 与硕博同学共同发起，围绕具身智能与人形机器人举办行业论坛、主题沙龙与闭门交流，链接学术研究与商业化实践。
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-tag">MOONBOTSPACE</span>
+          <h3 class="card-title">探月具身智能社区</h3>
+          <div class="card-role">核心生态成员 · 活动主持与统筹</div>
+          <p class="card-desc">
+            聚焦 Physical AI 与机器人产业落地，通过技术研讨、项目交流与场景对接，连接高校科研力量、创业者与一线产业资源。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="focus-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="focus-heading">Focus</h2>
+        <span class="section-sub">长期关注</span>
+      </div>
+      <div class="focus-list">
+        <div class="focus-item">
+          <div class="focus-label">具身智能商业化</div>
+          <div class="focus-text">关注大模型、机器人本体与真实工业及生活场景之间的落地拐点。</div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-label">产学研生态连接</div>
+          <div class="focus-text">促进实验室前沿技术、一线机器人创业团队与产业资本之间的高效对话。</div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-label">论坛与圆桌主持</div>
+          <div class="focus-text">策划并主持行业峰会、专题沙龙与圆桌对谈，让复杂技术议题更清晰可感。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Sitong Liu · liusitong.me</span>
+      <div class="footer-tools">
+        <button type="button" class="pill-btn" id="timer-trigger" aria-haspopup="dialog" aria-controls="timer-overlay">
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="9" r="5.3" stroke="currentColor" stroke-width="1.3" />
+            <path d="M8 6.2V9L9.9 10.2M6.2 2H9.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>活动倒计时</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Understated Birthday Modal (populated only on Dec 25 Beijing time or ?bday=1 to prevent crawler indexing) -->
+  <div class="modal-backdrop" id="bday-modal" role="dialog" aria-modal="true" aria-labelledby="bday-title" data-nosnippet>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="bday-close" aria-label="关闭">×</button>
+      <div id="bday-content"></div>
+    </div>
+  </div>
+
+  <!-- Minimalist Fullscreen Stage Timer -->
+  <div class="timer-overlay" id="timer-overlay" role="dialog" aria-modal="true" aria-label="活动倒计时器">
+    <div class="timer-top">
+      <input type="text" class="timer-label-input" id="timer-label" value="圆桌对谈 · Panel Session" aria-label="环节名称" maxlength="40" />
+      <button type="button" class="pill-btn" id="timer-close">退出</button>
+    </div>
+    <div class="timer-center">
+      <div class="timer-display" id="timer-display" aria-live="off">10:00</div>
+      <div class="timer-status" id="timer-status">READY</div>
+    </div>
+    <div class="timer-controls">
+      <div class="timer-presets" role="group" aria-label="预设时长">
+        <button type="button" class="timer-btn" data-minutes="5" aria-pressed="false">5 分钟</button>
+        <button type="button" class="timer-btn is-active" data-minutes="10" aria-pressed="true">10 分钟</button>
+        <button type="button" class="timer-btn" data-minutes="15" aria-pressed="false">15 分钟</button>
+        <button type="button" class="timer-btn" data-minutes="30" aria-pressed="false">30 分钟</button>
+      </div>
+      <div class="timer-actions">
+        <button type="button" class="timer-btn timer-btn--primary" id="timer-toggle">开始</button>
+        <button type="button" class="timer-btn" id="timer-reset">重置</button>
+        <button type="button" class="timer-btn" id="timer-fullscreen">全屏</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var mainContent = document.getElementById("main-content");
+      var metaTheme = document.getElementById("meta-theme-color");
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-label");
+
+      function applyTheme(theme) {
+        var next = theme === "light" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeLabel.textContent = next === "dark" ? "月白" : "深空";
+        themeToggle.setAttribute("aria-label", next === "dark" ? "切换为月白浅色主题" : "切换为深空暗色主题");
+        if (metaTheme) {
+          metaTheme.setAttribute("content", next === "dark" ? "#0b0d12" : "#f6f5f2");
+        }
+        try {
+          localStorage.setItem("liusitong-theme", next);
+        } catch (_) {}
+      }
+
+      applyTheme(root.getAttribute("data-theme") || "dark");
+
+      themeToggle.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Shared dialog lifecycle: scroll lock, main inert, focus trap & restoration
+      var activeDialog = null;
+      var lastFocusedEl = null;
+
+      function getFocusable(container) {
+        var nodes = container.querySelectorAll('button, input, a[href], [tabindex]:not([tabindex="-1"])');
+        var list = [];
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (!el.disabled && el.offsetParent !== null) list.push(el);
+        }
+        return list;
+      }
+
+      function lockBackground(dialogEl) {
+        activeDialog = dialogEl;
+        root.classList.add("is-scroll-locked");
+        if ("inert" in mainContent) mainContent.inert = true;
+        mainContent.setAttribute("aria-hidden", "true");
+      }
+
+      function unlockBackground() {
+        activeDialog = null;
+        root.classList.remove("is-scroll-locked");
+        if ("inert" in mainContent) mainContent.inert = false;
+        mainContent.removeAttribute("aria-hidden");
+      }
+
+      function restoreFocus(fallbackEl) {
+        var target = lastFocusedEl;
+        lastFocusedEl = null;
+        if (target && document.contains(target) && target.offsetParent !== null) {
+          target.focus();
+        } else if (fallbackEl && fallbackEl.offsetParent !== null) {
+          fallbackEl.focus();
+        }
+      }
+
+      // Birthday detection in Beijing time (Asia/Shanghai) with ?bday=1 / ?bday=0 overrides
+      function isDec25Beijing() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Shanghai",
+            month: "numeric",
+            day: "numeric"
+          }).formatToParts(new Date());
+          var month = 0, day = 0;
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === "month") month = Number(parts[i].value);
+            if (parts[i].type === "day") day = Number(parts[i].value);
+          }
+          return month === 12 && day === 25;
+        } catch (_) {
+          var now = new Date();
+          return now.getMonth() === 11 && now.getDate() === 25;
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var bdayParam = params.get("bday");
+      var showBirthday = bdayParam === "1" || (bdayParam !== "0" && isDec25Beijing());
+
+      var bdayWhisper = document.getElementById("bday-whisper");
+      var bdayTrigger = document.getElementById("bday-trigger");
+      var bdayModal = document.getElementById("bday-modal");
+      var bdayClose = document.getElementById("bday-close");
+      var bdayContent = document.getElementById("bday-content");
+
+      function populateBirthdayCard() {
+        if (bdayContent.childNodes.length > 0) return;
+
+        var dateEl = document.createElement("div");
+        dateEl.className = "bday-date";
+        dateEl.textContent = "2026 · 12 · 25";
+
+        var titleEl = document.createElement("h2");
+        titleEl.className = "bday-title";
+        titleEl.id = "bday-title";
+        titleEl.textContent = "姐，生日快乐。";
+
+        var p1 = document.createElement("p");
+        p1.className = "bday-body";
+        var codeEl = document.createElement("code");
+        codeEl.textContent = "liusitong.me";
+        p1.appendChild(codeEl);
+        p1.appendChild(document.createTextNode(" 是送你的生日礼物。这个个人主页已经先帮你上线了一个极简初版，里面的头衔、简介、活动链接或联系方式都可以随时按你的想法改。"));
+
+        var p2 = document.createElement("p");
+        p2.className = "bday-body";
+        p2.textContent = "之前吃饭时听你聊 AI 觉得挺有意思的，这几个月我也顺着研究了不少，这个页面就是拿这些本事搭出来的。右下角顺手留了个极简全屏倒计时，以后主持论坛或圆桌时也能直接拿来用。";
+
+        var p3 = document.createElement("p");
+        p3.className = "bday-body";
+        p3.textContent = "祝新的一岁顺顺利利，探月之路越走越稳。";
+
+        var signEl = document.createElement("div");
+        signEl.className = "bday-sign";
+        var s1 = document.createElement("span");
+        s1.textContent = "Built for Sitong Liu";
+        var s2 = document.createElement("span");
+        s2.textContent = "Dec 25, 2026";
+        signEl.appendChild(s1);
+        signEl.appendChild(s2);
+
+        bdayContent.appendChild(dateEl);
+        bdayContent.appendChild(titleEl);
+        bdayContent.appendChild(p1);
+        bdayContent.appendChild(p2);
+        bdayContent.appendChild(p3);
+        bdayContent.appendChild(signEl);
+      }
+
+      if (showBirthday) {
+        populateBirthdayCard();
+        bdayWhisper.classList.add("is-visible");
+        bdayTrigger.classList.remove("pill-btn--hidden");
+        bdayTrigger.classList.add("pill-btn--highlight");
+      }
+
+      function openBirthday() {
+        if (!showBirthday) return;
+        if (timerOverlay.classList.contains("is-open")) closeTimer(true);
+        lastFocusedEl = document.activeElement;
+        bdayModal.classList.add("is-open");
+        lockBackground(bdayModal);
+        bdayClose.focus();
+      }
+
+      function closeBirthday(skipFocusRestore) {
+        if (!bdayModal.classList.contains("is-open")) return;
+        bdayModal.classList.remove("is-open");
+        unlockBackground();
+        if (!skipFocusRestore) restoreFocus(bdayTrigger);
+      }
+
+      bdayTrigger.addEventListener("click", openBirthday);
+      bdayWhisper.addEventListener("click", openBirthday);
+      bdayClose.addEventListener("click", function () { closeBirthday(false); });
+      bdayModal.addEventListener("click", function (e) {
+        if (e.target === bdayModal) closeBirthday(false);
+      });
+
+      // Stage Timer (wall-clock Date.now so it survives sleep/WeChat suspend + 1Hz DOM updates)
+      var timerOverlay = document.getElementById("timer-overlay");
+      var timerTrigger = document.getElementById("timer-trigger");
+      var timerClose = document.getElementById("timer-close");
+      var timerDisplay = document.getElementById("timer-display");
+      var timerStatus = document.getElementById("timer-status");
+      var timerToggle = document.getElementById("timer-toggle");
+      var timerReset = document.getElementById("timer-reset");
+      var timerFullscreen = document.getElementById("timer-fullscreen");
+      var timerLabelInput = document.getElementById("timer-label");
+      var presetButtons = Array.prototype.slice.call(document.querySelectorAll("[data-minutes]"));
+      var hasFinePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+      var readyText = hasFinePointer ? "READY · 空格键开始 / 暂停" : "READY · 准备就绪";
+
+      var totalMs = 10 * 60 * 1000;
+      var remainingMs = totalMs;
+      var running = false;
+      var hasStarted = false;
+      var endTime = 0;
+      var rafId = 0;
+      var wakeLock = null;
+      var lastDisplayText = "";
+      var lastStatusText = "";
+      var lastWarn = null;
+      var lastOver = null;
+
+      function requestWakeLock() {
+        if (!("wakeLock" in navigator) || !navigator.wakeLock) return;
+        navigator.wakeLock.request("screen").then(function (lock) {
+          wakeLock = lock;
+        }).catch(function () {});
+      }
+
+      function releaseWakeLock() {
+        if (!wakeLock) return;
+        var current = wakeLock;
+        wakeLock = null;
+        Promise.resolve(current.release()).catch(function () {});
+      }
+
+      function formatTime(ms) {
+        var over = ms <= 0;
+        var absSec = over ? Math.floor(Math.abs(ms) / 1000) : Math.ceil(ms / 1000);
+        var mins = Math.floor(absSec / 60);
+        var secs = absSec % 60;
+        return (over && absSec > 0 ? "-" : "") + String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      }
+
+      function renderTimer(ms) {
+        var text = formatTime(ms);
+        var warn = ms > 0 && ms <= 60 * 1000;
+        var over = ms <= 0;
+        var status;
+
+        if (!running && !hasStarted) {
+          status = readyText;
+        } else if (over) {
+          status = running ? "OVERTIME · 已超时" : "PAUSED · 已超时";
+        } else if (warn) {
+          status = running ? "FINAL MINUTE · 剩余不足一分钟" : "PAUSED · 已暂停";
+        } else {
+          status = running ? "LIVE · 计时中" : "PAUSED · 已暂停";
+        }
+
+        if (text !== lastDisplayText) {
+          timerDisplay.textContent = text;
+          lastDisplayText = text;
+        }
+        if (warn !== lastWarn) {
+          timerDisplay.classList.toggle("is-warn", warn);
+          lastWarn = warn;
+        }
+        if (over !== lastOver) {
+          timerDisplay.classList.toggle("is-over", over);
+          lastOver = over;
+        }
+        if (status !== lastStatusText) {
+          timerStatus.textContent = status;
+          lastStatusText = status;
+        }
+      }
+
+      function tick() {
+        if (!running) return;
+        remainingMs = endTime - Date.now();
+        renderTimer(remainingMs);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startTimer() {
+        if (running) return;
+        running = true;
+        hasStarted = true;
+        endTime = Date.now() + remainingMs;
+        timerToggle.textContent = "暂停";
+        renderTimer(remainingMs);
+        requestWakeLock();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function pauseTimer() {
+        if (!running) return;
+        running = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        remainingMs = endTime - Date.now();
+        timerToggle.textContent = "继续";
+        releaseWakeLock();
+        renderTimer(remainingMs);
+      }
+
+      function resetTimer(newMinutes) {
+        running = false;
+        hasStarted = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        releaseWakeLock();
+        if (typeof newMinutes === "number") {
+          totalMs = newMinutes * 60 * 1000;
+        }
+        remainingMs = totalMs;
+        timerToggle.textContent = "开始";
+        renderTimer(remainingMs);
+      }
+
+      presetButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mins = Number(btn.getAttribute("data-minutes"));
+          if (!Number.isFinite(mins) || mins <= 0) return;
+          presetButtons.forEach(function (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-pressed", "true");
+          resetTimer(mins);
+        });
+      });
+
+      timerToggle.addEventListener("click", function () {
+        if (running) pauseTimer();
+        else startTimer();
+      });
+
+      timerReset.addEventListener("click", function () {
+        resetTimer();
+      });
+
+      // Fullscreen with Safari webkit fallback
+      var fsEnabled = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      function getFsElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+      function enterFs(el) {
+        var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (fn) Promise.resolve(fn.call(el)).catch(function () {});
+      }
+      function exitFs() {
+        var fn = document.exitFullscreen || document.webkitExitFullscreen;
+        if (fn) Promise.resolve(fn.call(document)).catch(function () {});
+      }
+
+      if (!fsEnabled) {
+        timerFullscreen.style.display = "none";
+      } else {
+        timerFullscreen.addEventListener("click", function () {
+          if (getFsElement()) exitFs();
+          else enterFs(timerOverlay);
+        });
+        var syncFsLabel = function () {
+          timerFullscreen.textContent = getFsElement() ? "退出全屏" : "全屏";
+        };
+        document.addEventListener("fullscreenchange", syncFsLabel);
+        document.addEventListener("webkitfullscreenchange", syncFsLabel);
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && running) {
+          remainingMs = endTime - Date.now();
+          renderTimer(remainingMs);
+          requestWakeLock();
+        }
+      });
+
+      function openTimer() {
+        if (bdayModal.classList.contains("is-open")) closeBirthday(true);
+        lastFocusedEl = document.activeElement;
+        timerOverlay.classList.add("is-open");
+        lockBackground(timerOverlay);
+        renderTimer(remainingMs);
+        timerToggle.focus();
+      }
+
+      function closeTimer(skipFocusRestore) {
+        if (!timerOverlay.classList.contains("is-open")) return;
+        pauseTimer();
+        if (getFsElement()) exitFs();
+        timerOverlay.classList.remove("is-open");
+        unlockBackground();
+        if (!skipFocusRestore) restoreFocus(timerTrigger);
+      }
+
+      timerTrigger.addEventListener("click", openTimer);
+      timerClose.addEventListener("click", function () { closeTimer(false); });
+
+      timerLabelInput.addEventListener("keydown", function (e) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === "Enter" || e.key === "Escape") {
+          e.stopPropagation();
+          timerLabelInput.blur();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.isComposing || e.keyCode === 229) return;
+
+        // Focus trap inside open dialog
+        if (e.key === "Tab" && activeDialog) {
+          var focusables = getFocusable(activeDialog);
+          if (focusables.length > 0) {
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+
+        if (e.key === "Escape") {
+          if (timerOverlay.classList.contains("is-open")) closeTimer(false);
+          else if (bdayModal.classList.contains("is-open")) closeBirthday(false);
+          return;
+        }
+
+        if (e.code === "Space" && timerOverlay.classList.contains("is-open")) {
+          if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+          var active = document.activeElement;
+          if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")) return;
+          if (active && active.tagName === "BUTTON" && active !== timerToggle) return;
+          e.preventDefault();
+          if (running) pauseTimer();
+          else startTimer();
+        }
+      });
+
+      renderTimer(remainingMs);
+    })();
+  </script>
+</body>
+</html>
